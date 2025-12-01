@@ -1,0 +1,17 @@
+app.json
+    slug: unique identifier use d in defining url if we want to show project in web
+    scheme: custom url to enable deep linking eg: campusalert://path
+    userInterfaceStyle: this determines dark mode or light mode
+    newArchEnabled: enables the new architecture of react native for better performance
+    ios: ios specific features
+    android: android specific properties
+    web: web specific properties
+scripts folder:
+    help us to set our project to minimum
+    if i run: npm run reset-project 
+        it will delete all teh folders and reset our project
+app folder
+    allow us to route to different pages like nextjs
+    instead of pages we call them as screens
+nativewind-env.d.ts:
+    this will enable ts to recognise tailwind css classes preventing constant errors
