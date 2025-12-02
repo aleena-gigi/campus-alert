@@ -1,13 +1,12 @@
 import { Ionicons } from "@expo/vector-icons";
-import { Href, router, useLocalSearchParams } from "expo-router";
+import { Href, router } from "expo-router";
 import { useState } from "react";
 import { ScrollView, Switch, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-export default function SettingsScreen() {
-  const { id } = useLocalSearchParams();
-  const [isArrivalMode, setIsArrivalMode] = useState(true);
+export default function GlobalSettingsScreen() {
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
 
   const handleLogout = () => {
     // TODO: Implement logout logic
@@ -18,10 +17,10 @@ export default function SettingsScreen() {
     <SafeAreaView className="flex-1 bg-background-light dark:bg-background-dark px-4 pt-2">
       <View className="mb-6">
         <Text className="text-2xl font-bold text-navy-900 dark:text-white">
-          {id} Settings
+          Settings
         </Text>
         <Text className="text-text-secondary-light dark:text-text-secondary-dark">
-          Manage preferences and subscription
+          Manage app preferences and subscription
         </Text>
       </View>
 
@@ -49,37 +48,11 @@ export default function SettingsScreen() {
           </View>
         </View>
 
-        {/* Notification Mode */}
-        <View className="bg-surface-light dark:bg-surface-dark rounded-xl mb-4 overflow-hidden border border-gray-100 dark:border-gray-800">
-          <View className="p-4 border-b border-gray-100 dark:border-gray-800">
-            <Text className="text-text-primary-light dark:text-text-primary-dark font-semibold text-lg">
-              Notification Mode
-            </Text>
-          </View>
-          
-          <View className="p-4 flex-row items-center justify-between">
-            <View className="flex-1 mr-4">
-              <Text className="text-text-primary-light dark:text-text-primary-dark font-medium mb-1">
-                Manual Override
-              </Text>
-              <Text className="text-text-secondary-light dark:text-text-secondary-dark text-xs">
-                Force system to {isArrivalMode ? "Arrival" : "Departure"} mode regardless of time.
-              </Text>
-            </View>
-            <Switch
-              value={isArrivalMode}
-              onValueChange={setIsArrivalMode}
-              trackColor={{ false: "#1e3a8a", true: "#22c55e" }}
-              thumbColor={"#ffffff"}
-            />
-          </View>
-        </View>
-
-        {/* General Settings */}
+        {/* App Preferences */}
         <View className="bg-surface-light dark:bg-surface-dark rounded-xl mb-6 overflow-hidden border border-gray-100 dark:border-gray-800">
           <View className="p-4 border-b border-gray-100 dark:border-gray-800">
             <Text className="text-text-primary-light dark:text-text-primary-dark font-semibold text-lg">
-              General
+              App Preferences
             </Text>
           </View>
 
@@ -99,13 +72,50 @@ export default function SettingsScreen() {
             />
           </View>
 
-          <TouchableOpacity className="p-4 flex-row items-center justify-between">
+          <View className="p-4 flex-row items-center justify-between">
+            <View className="flex-row items-center">
+              <View className="w-8 h-8 bg-gray-100 dark:bg-gray-800 rounded-full items-center justify-center mr-3">
+                <Ionicons name="moon-outline" size={18} color="#64748B" />
+              </View>
+              <Text className="text-text-primary-light dark:text-text-primary-dark font-medium">
+                Dark Mode
+              </Text>
+            </View>
+            <Switch
+              value={darkMode}
+              onValueChange={setDarkMode}
+              trackColor={{ false: "#cbd5e1", true: "#1e3a8a" }}
+            />
+          </View>
+        </View>
+
+        {/* Support */}
+        <View className="bg-surface-light dark:bg-surface-dark rounded-xl mb-6 overflow-hidden border border-gray-100 dark:border-gray-800">
+          <View className="p-4 border-b border-gray-100 dark:border-gray-800">
+            <Text className="text-text-primary-light dark:text-text-primary-dark font-semibold text-lg">
+              Support
+            </Text>
+          </View>
+
+          <TouchableOpacity className="p-4 flex-row items-center justify-between border-b border-gray-100 dark:border-gray-800">
             <View className="flex-row items-center">
               <View className="w-8 h-8 bg-gray-100 dark:bg-gray-800 rounded-full items-center justify-center mr-3">
                 <Ionicons name="help-circle-outline" size={18} color="#64748B" />
               </View>
               <Text className="text-text-primary-light dark:text-text-primary-dark font-medium">
-                Help & Support
+                Help Center
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color="#94A3B8" />
+          </TouchableOpacity>
+
+          <TouchableOpacity className="p-4 flex-row items-center justify-between">
+            <View className="flex-row items-center">
+              <View className="w-8 h-8 bg-gray-100 dark:bg-gray-800 rounded-full items-center justify-center mr-3">
+                <Ionicons name="information-circle-outline" size={18} color="#64748B" />
+              </View>
+              <Text className="text-text-primary-light dark:text-text-primary-dark font-medium">
+                About App
               </Text>
             </View>
             <Ionicons name="chevron-forward" size={20} color="#94A3B8" />
