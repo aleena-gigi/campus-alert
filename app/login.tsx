@@ -1,11 +1,11 @@
-import { router } from "expo-router";
+import { Href, router } from "expo-router";
 import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Login() {
   const handleLogin = () => {
     // TODO: Implement actual authentication logic
-    router.replace("/dashboard");
+    router.replace("/home/classes" as Href);
   };
 
   return (

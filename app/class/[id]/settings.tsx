@@ -1,23 +1,24 @@
 import { Ionicons } from "@expo/vector-icons";
-import { router } from "expo-router";
+import { Href, router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { ScrollView, Switch, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function SettingsScreen() {
+  const { id } = useLocalSearchParams();
   const [isArrivalMode, setIsArrivalMode] = useState(true);
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
 
   const handleLogout = () => {
     // TODO: Implement logout logic
-    router.replace("/login");
+    router.replace("/login" as Href);
   };
 
   return (
     <SafeAreaView className="flex-1 bg-background-light dark:bg-background-dark px-4 pt-2">
       <View className="mb-6">
         <Text className="text-2xl font-bold text-navy-900 dark:text-white">
-          Settings
+          {id} Settings
         </Text>
         <Text className="text-text-secondary-light dark:text-text-secondary-dark">
           Manage preferences and subscription

@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { FlatList, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -39,7 +40,8 @@ const HISTORY_LOGS = [
   },
 ];
 
-export default function HistoryScreen() {
+export default function LogsScreen() {
+  const { id } = useLocalSearchParams();
   const [searchQuery, setSearchQuery] = useState("");
 
   const filteredLogs = HISTORY_LOGS.filter((log) =>
@@ -91,7 +93,7 @@ export default function HistoryScreen() {
     <SafeAreaView className="flex-1 bg-background-light dark:bg-background-dark px-4 pt-2">
       <View className="mb-6">
         <Text className="text-2xl font-bold text-navy-900 dark:text-white">
-          Log Book
+          {id} Log Book
         </Text>
         <Text className="text-text-secondary-light dark:text-text-secondary-dark mb-4">
           History of notifications sent
